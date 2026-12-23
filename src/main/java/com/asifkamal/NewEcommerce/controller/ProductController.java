@@ -1,9 +1,25 @@
 package com.asifkamal.NewEcommerce.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.asifkamal.NewEcommerce.model.Product;
+import com.asifkamal.NewEcommerce.payload.ProductDTO;
+import com.asifkamal.NewEcommerce.service.ProductService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
 public class ProductController {
+
+    ProductService productService;
+
+    public ProductController(ProductService productService){
+        this.productService = productService;
+    }
+
+    @PostMapping("/admin/categories/{categoryId}/product")
+    public ResponseEntity<ProductDTO> createProduct(@RequestBody Product product, @PathVariable Long categoryId) {
+        ProductDTO productDTO = productService.createProduct(product, categoryId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(productDTO);
+    }
 }
