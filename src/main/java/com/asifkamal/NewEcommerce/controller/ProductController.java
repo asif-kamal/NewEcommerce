@@ -29,4 +29,10 @@ public class ProductController {
         ProductResponse productResponse = productService.getAllProducts();
         return ResponseEntity.status(HttpStatus.OK).body(productResponse);
     }
+
+    @GetMapping("/public/categories/{categoryId}/products")
+    public ResponseEntity<ProductResponse> getProductByCategoryId(@PathVariable Long categoryId) {
+        ProductResponse productResponse = productService.searchByCategoryId(categoryId);
+        return ResponseEntity.status(HttpStatus.OK).body(productResponse);
+    }
 }
